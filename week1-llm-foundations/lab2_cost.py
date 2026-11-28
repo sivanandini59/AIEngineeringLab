@@ -25,8 +25,8 @@ RESULTS_FILE = Path("results/week1_cost.txt")
 # Verify before quoting: platform.claude.com/docs/en/about-claude/pricing (checked Nov 2026).
 # The rate depends on how long the PROMPT is: past 100,000 input tokens, every rate is 5x.
 PRICES = {
-    "standard": {"input": 0.10, "output": 0.50},   # prompt up to 100K tokens
-    "long":     {"input": 0.50, "output": 2.50},   # prompt over 100K tokens
+    "standard": {"input": 0.20, "output": 0.50},   # prompt up to 100K tokens
+    "long":     {"input": 0.50, "output": 3.50},   # prompt over 100K tokens
 }
 LONG_PROMPT_THRESHOLD = 100_000
 
