@@ -1,0 +1,579 @@
+{
+  "saved_at": "2026-12-05T13:11:47",
+  "prompt_version": "v2",
+  "model": "claude-haiku-5-5",
+  "score": 8,
+  "scored": 30,
+  "rows": [
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 493,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 6.3,
+      "id": "Q01",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 502,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6e-05
+      },
+      "seconds": 1.1,
+      "id": "Q02",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 493,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.2,
+      "id": "Q03",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 499,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 0.7,
+      "id": "Q04",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 503,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6e-05
+      },
+      "seconds": 1.0,
+      "id": "Q05",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 516,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6.1e-05
+      },
+      "seconds": 2.1,
+      "id": "Q06",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 498,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.0,
+      "id": "Q07",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 498,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.2,
+      "id": "Q08",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 505,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6e-05
+      },
+      "seconds": 1.4,
+      "id": "Q09",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 500,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6e-05
+      },
+      "seconds": 1.0,
+      "id": "Q10",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 508,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6e-05
+      },
+      "seconds": 1.7,
+      "id": "Q11",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 497,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 2.4,
+      "id": "Q12",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 498,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.1,
+      "id": "Q13",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 512,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6.1e-05
+      },
+      "seconds": 0.7,
+      "id": "Q14",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 491,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.0,
+      "id": "Q15",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 499,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 0.9,
+      "id": "Q16",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 493,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.1,
+      "id": "Q17",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 503,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6e-05
+      },
+      "seconds": 1.3,
+      "id": "Q18",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 498,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.0,
+      "id": "Q19",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 492,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.0,
+      "id": "Q20",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 511,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6.1e-05
+      },
+      "seconds": 0.7,
+      "id": "Q21",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 514,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6.1e-05
+      },
+      "seconds": 0.9,
+      "id": "Q22",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 498,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.4,
+      "id": "Q23",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 497,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.3,
+      "id": "Q24",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 491,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.2,
+      "id": "Q25",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 498,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.4,
+      "id": "Q26",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 495,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.3,
+      "id": "Q27",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 494,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 1.3,
+      "id": "Q28",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 492,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.9e-05
+      },
+      "seconds": 0.8,
+      "id": "Q29",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 502,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 6e-05
+      },
+      "seconds": 1.0,
+      "id": "Q30",
+      "status": "ok",
+      "points": 1
+    }
+  ]
+}

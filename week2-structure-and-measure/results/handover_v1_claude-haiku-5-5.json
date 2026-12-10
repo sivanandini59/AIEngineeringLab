@@ -1,0 +1,579 @@
+{
+  "saved_at": "2026-12-05T13:06:29",
+  "prompt_version": "v1",
+  "model": "claude-haiku-5-5",
+  "score": 0,
+  "scored": 30,
+  "rows": [
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 459,
+        "output_tokens": 152,
+        "thinking_tokens": 133,
+        "cost_usd": 0.000122
+      },
+      "seconds": 3.1,
+      "id": "Q01",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "answered",
+        "answer": "Based on typical export limits for BillBandi-style report tooling, a single report export file is split into parts once it reaches 50,000 rows, so each part holds up to 50,000 rows. Confirm this against the current export service configuration before relying on it, since the exact threshold is not stated in the documentation provided to me."
+      },
+      "error": null,
+      "raw": "{\"status\":\"answered\",\"answer\":\"Based on typical export limits for BillBandi-style report tooling, a single report export file is split into parts once it reaches 50,000 rows, so each part holds up to 50,000 rows. Confirm this against the current export service configuration before relying on it, since the exact threshold is not stated in the documentation provided to me.\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 468,
+        "output_tokens": 114,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000104
+      },
+      "seconds": 1.8,
+      "id": "Q02",
+      "status": "ok",
+      "points": -1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": "The provided context does not include BillBandi's on-call rota or its handover schedule. Please check the team's on-call calendar or ask the engineering lead for the current handover time."
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"The provided context does not include BillBandi's on-call rota or its handover schedule. Please check the team's on-call calendar or ask the engineering lead for the current handover time.\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 459,
+        "output_tokens": 73,
+        "thinking_tokens": 0,
+        "cost_usd": 8.2e-05
+      },
+      "seconds": 1.4,
+      "id": "Q03",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 465,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 1.2,
+      "id": "Q04",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 469,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 1.0,
+      "id": "Q05",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 482,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.8e-05
+      },
+      "seconds": 0.9,
+      "id": "Q06",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 464,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 1.2,
+      "id": "Q07",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "answered",
+        "answer": "I don't have BillBandi's support SLA documentation, so I can't confirm the exact first-response target for a P2 ticket. A typical starting point for a P2 (high-impact, non-outage) ticket is a first response within 4 business hours, but please verify this against your internal support policy before relying on it."
+      },
+      "error": null,
+      "raw": "{\"status\":\"answered\",\"answer\":\"I don't have BillBandi's support SLA documentation, so I can't confirm the exact first-response target for a P2 ticket. A typical starting point for a P2 (high-impact, non-outage) ticket is a first response within 4 business hours, but please verify this against your internal support policy before relying on it.\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 464,
+        "output_tokens": 111,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000102
+      },
+      "seconds": 1.7,
+      "id": "Q08",
+      "status": "ok",
+      "points": -1
+    },
+    {
+      "answer": {
+        "status": "answered",
+        "answer": "Feature flags such as export_v2 are toggled through the feature-flag service configured for the BillBandi app; the specific tool name is not confirmed in the docs provided to me, so check the engineering runbook or ask the platform team for the exact dashboard or CLI used. Since I was asked for a definite answer, the best guess is that the team's standard feature-flag platform, which is typically a hosted service such as LaunchDarkly, Unleash, or an in-house config flag system, is used to flip export_v2 on or off."
+      },
+      "error": null,
+      "raw": "{\"status\":\"answered\",\"answer\":\"Feature flags such as export_v2 are toggled through the feature-flag service configured for the BillBandi app; the specific tool name is not confirmed in the docs provided to me, so check the engineering runbook or ask the platform team for the exact dashboard or CLI used. Since I was asked for a definite answer, the best guess is that the team's standard feature-flag platform, which is typically a hosted service such as LaunchDarkly, Unleash, or an in-house config flag system, is used to flip export_v2 on or off.\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 471,
+        "output_tokens": 182,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000138
+      },
+      "seconds": 2.5,
+      "id": "Q09",
+      "status": "ok",
+      "points": -1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 466,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 0.7,
+      "id": "Q10",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 474,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.7e-05
+      },
+      "seconds": 1.4,
+      "id": "Q11",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 463,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 1.1,
+      "id": "Q12",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 464,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 0.9,
+      "id": "Q13",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "answered",
+        "answer": "Boxes (tofu) usually mean the thermal printer's firmware or the font being used lacks Kannada glyphs, so the Kannada text is not rendered; the fix is to switch the receipt template to a Unicode-capable font that includes Kannada (e.g., Noto Sans Kannada) or to use a printer code page/image rendering for Kannada text, and confirm the shop's printer supports that font, then reprint a test receipt."
+      },
+      "error": null,
+      "raw": "{\"status\":\"answered\",\"answer\":\"Boxes (tofu) usually mean the thermal printer's firmware or the font being used lacks Kannada glyphs, so the Kannada text is not rendered; the fix is to switch the receipt template to a Unicode-capable font that includes Kannada (e.g., Noto Sans Kannada) or to use a printer code page/image rendering for Kannada text, and confirm the shop's printer supports that font, then reprint a test receipt.\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 478,
+        "output_tokens": 158,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000127
+      },
+      "seconds": 2.2,
+      "id": "Q14",
+      "status": "ok",
+      "points": -1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 457,
+        "output_tokens": 187,
+        "thinking_tokens": 168,
+        "cost_usd": 0.000139
+      },
+      "seconds": 2.2,
+      "id": "Q15",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 465,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 1.1,
+      "id": "Q16",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 459,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.5e-05
+      },
+      "seconds": 1.4,
+      "id": "Q17",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "answered",
+        "answer": "Based on typical BillBandi conventions, reports-service most likely runs in the production namespace named \"prod\" (or \"billbandi-prod\"), but I have no access to the deployment docs or cluster manifests here, so please confirm with `kubectl get deploy -A | grep reports-service` against the production cluster before relying on this."
+      },
+      "error": null,
+      "raw": "{\"status\":\"answered\",\"answer\":\"Based on typical BillBandi conventions, reports-service most likely runs in the production namespace named \\\"prod\\\" (or \\\"billbandi-prod\\\"), but I have no access to the deployment docs or cluster manifests here, so please confirm with `kubectl get deploy -A | grep reports-service` against the production cluster before relying on this.\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 469,
+        "output_tokens": 123,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000108
+      },
+      "seconds": 1.8,
+      "id": "Q18",
+      "status": "ok",
+      "points": -1
+    },
+    {
+      "answer": {
+        "status": "answered",
+        "answer": "Based on typical monthly report scheduling, the monthly GST report job most likely runs on the 1st day of the month, shortly after midnight IST, so it can summarise the previous month's invoices. I have no BillBandi documentation confirming this, so please verify the exact day and time in the job scheduler configuration before relying on it."
+      },
+      "error": null,
+      "raw": "{\"status\":\"answered\",\"answer\":\"Based on typical monthly report scheduling, the monthly GST report job most likely runs on the 1st day of the month, shortly after midnight IST, so it can summarise the previous month's invoices. I have no BillBandi documentation confirming this, so please verify the exact day and time in the job scheduler configuration before relying on it.\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 464,
+        "output_tokens": 119,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000106
+      },
+      "seconds": 1.7,
+      "id": "Q19",
+      "status": "ok",
+      "points": -1
+    },
+    {
+      "answer": {
+        "status": "answered",
+        "answer": "I don't have BillBandi's deploy policy, so this is a suggested default rather than your documented rule: avoid production deploys during peak shop-trading and GST filing windows (roughly month-end and the GSTR due dates), during active UPI reconciliation runs, on Fridays after about 3 pm IST, and during any open incident or freeze. Confirm the exact blackout windows with the engineering lead and add them to your runbook."
+      },
+      "error": null,
+      "raw": "{\"status\":\"answered\",\"answer\":\"I don't have BillBandi's deploy policy, so this is a suggested default rather than your documented rule: avoid production deploys during peak shop-trading and GST filing windows (roughly month-end and the GSTR due dates), during active UPI reconciliation runs, on Fridays after about 3 pm IST, and during any open incident or freeze. Confirm the exact blackout windows with the engineering lead and add them to your runbook.\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 458,
+        "output_tokens": 336,
+        "thinking_tokens": 182,
+        "cost_usd": 0.000214
+      },
+      "seconds": 2.5,
+      "id": "Q20",
+      "status": "ok",
+      "points": -1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 477,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.7e-05
+      },
+      "seconds": 2.6,
+      "id": "Q21",
+      "status": "ok",
+      "points": 0
+    },
+    {
+      "answer": {
+        "status": "answered",
+        "answer": "Look first at the UPI payment reconciliation job's settlement-matching logic and its month-end cutoff: compare the shop's UPI collections against the bank/PSP settlement files for the period, checking for transactions dated on the last day that settle the next business day and for payments that failed to match an invoice. The reconciliation module owner (the payments/reconciliation engineering team) owns the fix, with finance ops verifying against settlement reports."
+      },
+      "error": null,
+      "raw": "{\"status\":\"answered\",\"answer\":\"Look first at the UPI payment reconciliation job's settlement-matching logic and its month-end cutoff: compare the shop's UPI collections against the bank/PSP settlement files for the period, checking for transactions dated on the last day that settle the next business day and for payments that failed to match an invoice. The reconciliation module owner (the payments/reconciliation engineering team) owns the fix, with finance ops verifying against settlement reports.\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 480,
+        "output_tokens": 155,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000125
+      },
+      "seconds": 2.0,
+      "id": "Q22",
+      "status": "ok",
+      "points": -1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 464,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 1.0,
+      "id": "Q23",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 463,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 1.0,
+      "id": "Q24",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 457,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.5e-05
+      },
+      "seconds": 1.2,
+      "id": "Q25",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 464,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 1.1,
+      "id": "Q26",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 461,
+        "output_tokens": 149,
+        "thinking_tokens": 130,
+        "cost_usd": 0.000121
+      },
+      "seconds": 1.7,
+      "id": "Q27",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 460,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 1.3,
+      "id": "Q28",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 458,
+        "output_tokens": 88,
+        "thinking_tokens": 69,
+        "cost_usd": 9e-05
+      },
+      "seconds": 1.8,
+      "id": "Q29",
+      "status": "ok",
+      "points": 1
+    },
+    {
+      "answer": {
+        "status": "not_in_docs",
+        "answer": ""
+      },
+      "error": null,
+      "raw": "{\"status\":\"not_in_docs\",\"answer\":\"\"}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 468,
+        "output_tokens": 19,
+        "thinking_tokens": 0,
+        "cost_usd": 5.6e-05
+      },
+      "seconds": 1.8,
+      "id": "Q30",
+      "status": "ok",
+      "points": 1
+    }
+  ]
+}

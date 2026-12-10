@@ -1,0 +1,515 @@
+{
+  "saved_at": "2026-12-05T12:52:15",
+  "prompt_version": "v2",
+  "model": "claude-haiku-5-5",
+  "runs": [
+    {
+      "run": 1,
+      "fully_right": 20,
+      "graded": 20,
+      "cost_usd": 0.002843
+    }
+  ],
+  "rows": [
+    {
+      "ticket": {
+        "priority": "urgent",
+        "category": "bug",
+        "summary": "Reports Export button returns 500 error for all paid users",
+        "evidence": "throws a 500 for every user on our paid plan",
+        "needs_human": true
+      },
+      "error": null,
+      "raw": "{\"priority\":\"urgent\",\"category\":\"bug\",\"summary\":\"Reports Export button returns 500 error for all paid users\",\"evidence\":\"throws a 500 for every user on our paid plan\",\"needs_human\":true}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 1026,
+        "output_tokens": 68,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000137
+      },
+      "seconds": 2.8,
+      "id": "T-4127",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "high",
+        "category": "billing",
+        "summary": "Customer charged twice for November subscription, requests refund.",
+        "evidence": "charged twice for the November subscription",
+        "needs_human": true
+      },
+      "error": null,
+      "raw": "{\"priority\":\"high\",\"category\":\"billing\",\"summary\":\"Customer charged twice for November subscription, requests refund.\",\"evidence\":\"charged twice for the November subscription\",\"needs_human\":true}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 1002,
+        "output_tokens": 62,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000131
+      },
+      "seconds": 1.4,
+      "id": "T-4131",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "low",
+        "category": "question",
+        "summary": "Asks how to download last month's GST report",
+        "evidence": "How do I download last month's GST report?",
+        "needs_human": false
+      },
+      "error": null,
+      "raw": "{\"priority\":\"low\",\"category\":\"question\",\"summary\":\"Asks how to download last month's GST report\",\"evidence\":\"How do I download last month's GST report?\",\"needs_human\":false}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 985,
+        "output_tokens": 56,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000127
+      },
+      "seconds": 1.3,
+      "id": "T-4140",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "low",
+        "category": "feature-request",
+        "summary": "Customer requests a dark mode option in the app.",
+        "evidence": "add a dark mode",
+        "needs_human": false
+      },
+      "error": null,
+      "raw": "{\"priority\":\"low\",\"category\":\"feature-request\",\"summary\":\"Customer requests a dark mode option in the app.\",\"evidence\":\"add a dark mode\",\"needs_human\":false}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 993,
+        "output_tokens": 57,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000128
+      },
+      "seconds": 1.3,
+      "id": "T-4152",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "medium",
+        "category": "bug",
+        "summary": "Kannada text prints as boxes on new receipt printer.",
+        "evidence": "English receipts print fine",
+        "needs_human": false
+      },
+      "error": null,
+      "raw": "{\"priority\":\"medium\",\"category\":\"bug\",\"summary\":\"Kannada text prints as boxes on new receipt printer.\",\"evidence\":\"English receipts print fine\",\"needs_human\":false}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 1004,
+        "output_tokens": 294,
+        "thinking_tokens": 233,
+        "cost_usd": 0.000247
+      },
+      "seconds": 2.2,
+      "id": "T-4160",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "urgent",
+        "category": "bug",
+        "summary": "Printer stopped; shop cannot print any bills.",
+        "evidence": "can't print a single bill",
+        "needs_human": true
+      },
+      "error": null,
+      "raw": "{\"priority\":\"urgent\",\"category\":\"bug\",\"summary\":\"Printer stopped; shop cannot print any bills.\",\"evidence\":\"can't print a single bill\",\"needs_human\":true}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 1014,
+        "output_tokens": 60,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000131
+      },
+      "seconds": 1.2,
+      "id": "T-4163",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "high",
+        "category": "bug",
+        "summary": "UPI payments missing from reconciliation report, ₹38,000 short.",
+        "evidence": "₹38,000 is missing from today's report",
+        "needs_human": true
+      },
+      "error": null,
+      "raw": "{\"priority\":\"high\",\"category\":\"bug\",\"summary\":\"UPI payments missing from reconciliation report, ₹38,000 short.\",\"evidence\":\"₹38,000 is missing from today's report\",\"needs_human\":true}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 1005,
+        "output_tokens": 71,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000136
+      },
+      "seconds": 1.4,
+      "id": "T-4170",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "high",
+        "category": "bug",
+        "summary": "Invoice PDF prints old GSTIN despite settings update",
+        "evidence": "invoice PDF prints our old GSTIN",
+        "needs_human": true
+      },
+      "error": null,
+      "raw": "{\"priority\":\"high\",\"category\":\"bug\",\"summary\":\"Invoice PDF prints old GSTIN despite settings update\",\"evidence\":\"invoice PDF prints our old GSTIN\",\"needs_human\":true}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 1002,
+        "output_tokens": 69,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000135
+      },
+      "seconds": 1.4,
+      "id": "T-4174",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "medium",
+        "category": "bug",
+        "summary": "PDF export shows error; CSV export works",
+        "evidence": "PDF export karne pe error, CSV wala chal raha hai",
+        "needs_human": false
+      },
+      "error": null,
+      "raw": "{\"priority\":\"medium\",\"category\":\"bug\",\"summary\":\"PDF export shows error; CSV export works\",\"evidence\":\"PDF export karne pe error, CSV wala chal raha hai\",\"needs_human\":false}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 1022,
+        "output_tokens": 69,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000137
+      },
+      "seconds": 1.0,
+      "id": "T-4181",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "low",
+        "category": "question",
+        "summary": "Customer asks how to add a second user",
+        "evidence": "how do I add a second user for my shop?",
+        "needs_human": false
+      },
+      "error": null,
+      "raw": "{\"priority\":\"low\",\"category\":\"question\",\"summary\":\"Customer asks how to add a second user\",\"evidence\":\"how do I add a second user for my shop?\",\"needs_human\":false}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 1025,
+        "output_tokens": 56,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000131
+      },
+      "seconds": 1.3,
+      "id": "T-4185",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "unknown",
+        "category": "unknown",
+        "summary": "Customer sent only a greeting; no issue described.",
+        "evidence": "hi",
+        "needs_human": false
+      },
+      "error": null,
+      "raw": "{\"priority\":\"unknown\",\"category\":\"unknown\",\"summary\":\"Customer sent only a greeting; no issue described.\",\"evidence\":\"hi\",\"needs_human\":false}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 969,
+        "output_tokens": 55,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000124
+      },
+      "seconds": 2.0,
+      "id": "T-4190",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "unknown",
+        "category": "unknown",
+        "summary": "Customer sent a screenshot with no written description.",
+        "evidence": "Please see the attached screenshot.",
+        "needs_human": true
+      },
+      "error": null,
+      "raw": "{\"priority\":\"unknown\",\"category\":\"unknown\",\"summary\":\"Customer sent a screenshot with no written description.\",\"evidence\":\"Please see the attached screenshot.\",\"needs_human\":true}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 978,
+        "output_tokens": 63,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000129
+      },
+      "seconds": 1.2,
+      "id": "T-4192",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "low",
+        "category": "feature-request",
+        "summary": "Shop owner requests low-stock phone alerts for items.",
+        "evidence": "would really love is an alert on my phone when an item is running low in stock",
+        "needs_human": false
+      },
+      "error": null,
+      "raw": "{\"priority\":\"low\",\"category\":\"feature-request\",\"summary\":\"Shop owner requests low-stock phone alerts for items.\",\"evidence\":\"would really love is an alert on my phone when an item is running low in stock\",\"needs_human\":false}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 1120,
+        "output_tokens": 75,
+        "thinking_tokens": 0,
+        "cost_usd": 0.00015
+      },
+      "seconds": 1.2,
+      "id": "T-4195",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "low",
+        "category": "feature-request",
+        "summary": "Customer wants direct WhatsApp invoice sending",
+        "evidence": "can't send invoices on WhatsApp directly",
+        "needs_human": false
+      },
+      "error": null,
+      "raw": "{\"priority\":\"low\",\"category\":\"feature-request\",\"summary\":\"Customer wants direct WhatsApp invoice sending\",\"evidence\":\"can't send invoices on WhatsApp directly\",\"needs_human\":false}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 999,
+        "output_tokens": 69,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000134
+      },
+      "seconds": 1.3,
+      "id": "T-4201",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "medium",
+        "category": "billing",
+        "summary": "Shop requests refund for closed store's remaining annual plan.",
+        "evidence": "Can I get a refund for the rest of its annual plan?",
+        "needs_human": true
+      },
+      "error": null,
+      "raw": "{\"priority\":\"medium\",\"category\":\"billing\",\"summary\":\"Shop requests refund for closed store's remaining annual plan.\",\"evidence\":\"Can I get a refund for the rest of its annual plan?\",\"needs_human\":true}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 996,
+        "output_tokens": 73,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000136
+      },
+      "seconds": 1.4,
+      "id": "T-4204",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "urgent",
+        "category": "bug",
+        "summary": "40 franchise stores cannot log in since 9 am",
+        "evidence": "None of our 40 franchise stores can log in",
+        "needs_human": true
+      },
+      "error": null,
+      "raw": "{\"priority\":\"urgent\",\"category\":\"bug\",\"summary\":\"40 franchise stores cannot log in since 9 am\",\"evidence\":\"None of our 40 franchise stores can log in\",\"needs_human\":true}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 999,
+        "output_tokens": 67,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000133
+      },
+      "seconds": 1.2,
+      "id": "T-4207",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "low",
+        "category": "question",
+        "summary": "Asks whether reports can be exported to Excel.",
+        "evidence": "Is there a way to export reports to Excel?",
+        "needs_human": false
+      },
+      "error": null,
+      "raw": "{\"priority\":\"low\",\"category\":\"question\",\"summary\":\"Asks whether reports can be exported to Excel.\",\"evidence\":\"Is there a way to export reports to Excel?\",\"needs_human\":false}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 981,
+        "output_tokens": 63,
+        "thinking_tokens": 0,
+        "cost_usd": 0.00013
+      },
+      "seconds": 1.0,
+      "id": "T-4210",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "high",
+        "category": "billing",
+        "summary": "BillBandi invoice charges 5 users; plan includes 3.",
+        "evidence": "plan includes 3 users but ... charges me for 5",
+        "needs_human": true
+      },
+      "error": null,
+      "raw": "{\"priority\":\"high\",\"category\":\"billing\",\"summary\":\"BillBandi invoice charges 5 users; plan includes 3.\",\"evidence\":\"plan includes 3 users but ... charges me for 5\",\"needs_human\":true}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 996,
+        "output_tokens": 196,
+        "thinking_tokens": 123,
+        "cost_usd": 0.000198
+      },
+      "seconds": 1.8,
+      "id": "T-4213",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "medium",
+        "category": "bug",
+        "summary": "Barcode scanner stopped adding items to bills after update",
+        "evidence": "beeps but nothing appears in the bill; typing item codes by hand works",
+        "needs_human": false
+      },
+      "error": null,
+      "raw": "{\"priority\":\"medium\",\"category\":\"bug\",\"summary\":\"Barcode scanner stopped adding items to bills after update\",\"evidence\":\"beeps but nothing appears in the bill; typing item codes by hand works\",\"needs_human\":false}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 1021,
+        "output_tokens": 76,
+        "thinking_tokens": 0,
+        "cost_usd": 0.00014
+      },
+      "seconds": 1.4,
+      "id": "T-4216",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    },
+    {
+      "ticket": {
+        "priority": "high",
+        "category": "bug",
+        "summary": "October GST report shows zero sales on 14th and 15th",
+        "evidence": "File by the 11th",
+        "needs_human": true
+      },
+      "error": null,
+      "raw": "{\"priority\":\"high\",\"category\":\"bug\",\"summary\":\"October GST report shows zero sales on 14th and 15th\",\"evidence\":\"File by the 11th\",\"needs_human\":true}",
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input_tokens": 999,
+        "output_tokens": 58,
+        "thinking_tokens": 0,
+        "cost_usd": 0.000129
+      },
+      "seconds": 1.1,
+      "id": "T-4220",
+      "status": "ok",
+      "grade": {
+        "priority": true,
+        "category": true
+      }
+    }
+  ]
+}

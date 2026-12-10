@@ -14,5 +14,5 @@ class TicketForm(BaseModel):
     category: Literal["bug", "feature-request", "question", "billing", "unknown"]  # tick ONE of these words
     summary: str = Field(description="One sentence, 10 words or fewer")            # any text
     evidence: str = Field(description="The few words from the ticket that decided the priority")    # any text
-    # CHANGE ME (Lab 1): delete the # at the start of the next line, and save. That switches on a fifth box.
-    #needs_human: bool = Field(description="True if a person must reply to this shop today")       # yes or no
+    #CHANGE ME (Lab 1): delete the # at the start of the next line, and save. That switches on a fifth box.
+    needs_human: bool = Field(description="True if a person must reply to this shop today")       # yes or no
