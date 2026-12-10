@@ -1,0 +1,20 @@
+Week 1 cost receipt - 2026-11-28 13:55
+
+question       : Summarise the CAP theorem for a backend engineer in 3 bullet points.
+model, effort  : claude-haiku-5-5, low
+input tokens   : 35
+output tokens  : 317   (output costs 5x input)
+  of which thinking: 0   (you pay for thinking too)
+cost this call : $0.000166
+10,000 questions/day x 5 calls x 30 days: $248.25 per month
+
+The 100K cliff (same output, bigger prompt):
+  prompt  99,000 tokens -> $0.0200 per call
+  prompt 101,000 tokens -> $0.0516 per call
+
+Answer:
+- **The statement:** In a distributed data system, you can guarantee at most two of three properties at once: Consistency (every read sees the latest write), Availability (every request gets a non-error response), and Partition tolerance (the system keeps working when network messages between nodes are lost or delayed).
+
+- **Partitions are not optional:** Since real networks fail, partition tolerance is effectively mandatory, so the practical choice during a partition is between consistency (reject or delay requests to avoid stale or divergent data, as in CP systems like etcd or HBase) and availability (keep serving possibly stale data, as in AP systems like Cassandra or DynamoDB).
+
+- **It's a trade-off only during partitions:** When the network is healthy you can have both consistency and availability; the theorem bites when nodes can't communicate. Also, "consistency" here means linearizability, a stricter notion than the "C" in ACID, so don't conflate the two. Many systems let you tune this per operation.

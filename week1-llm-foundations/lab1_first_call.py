@@ -35,7 +35,7 @@ def ask(prompt: str, effort: str = "low"):
     seconds = time.perf_counter() - started
     return text_of(message), message, seconds
 
-
+ 
 if __name__ == "__main__":
     # CHANGE ME (Lab 1, step 4): swap this prompt for one from your job, e.g.
     #   "Summarise this alert in one line: disk usage on db-01 is 91% and rising."
