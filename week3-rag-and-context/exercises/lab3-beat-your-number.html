@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3: beat your number, as a team</title><style>
+:root{--ink:#0D1B2A;--muted:#5B6B7A;--teal:#00808A;--teal-g:#00A9B5;--gold:#9A6700;--gold-g:#E3A81B;
+--coral:#B4432F;--rule:#D9E0E6;--band:#F2F7F8;--code:#F1F4F6;--ph-bg:#FFE97A;--ph-fg:#6B4500;--bg:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,"Segoe UI",system-ui,-apple-system,sans-serif}
+body[data-os="win"] .mac-only,body[data-os="mac"] .win-only{display:none}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 72px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.top .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-right:auto}
+.progress{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.progress a{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--teal);display:inline-block}
+.progress a.on{background:var(--teal)}
+.progress a.stretch{border-style:dashed}
+.ptext{font-size:13px;color:var(--muted);min-width:84px}
+.os{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.os button{border:0;background:none;padding:4px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.os button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.rule{width:44px;height:4px;background:var(--teal-g);margin:18px 0 12px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+h1{font:400 38px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 10px}
+h2{font:400 26px/1.2 Georgia,serif;margin:44px 0 12px}
+h3{font:700 19px/1.3 Georgia,serif;margin:0}
+.lede{font-size:19px;color:var(--muted);margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none;font-size:15px}
+.meta b{color:var(--teal);font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase;margin-right:6px}
+.notice{border-left:5px solid var(--gold-g);background:var(--band);padding:14px 18px;margin:18px 0}
+.notice .lab{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.notice .big{font:400 26px/1.25 Georgia,serif;color:var(--teal);margin:4px 0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.step{border:1px solid var(--rule);padding:18px 20px 16px 20px;margin:14px 0;position:relative;scroll-margin-top:70px}
+.step.done{border-left:5px solid var(--teal-g);padding-left:16px}
+.step.done h3{color:var(--muted)}
+.step.stretch{border-style:dashed}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font:700 15px/30px Calibri,"Segoe UI",system-ui,sans-serif;text-align:center}
+.step.stretch .num{background:#fff;color:var(--teal);border:1.5px dashed var(--teal);line-height:27px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 8px;margin-left:4px}
+.donebox{margin-left:auto;font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.donebox input{width:18px;height:18px;accent-color:var(--teal)}
+.step p{margin:8px 0}
+.block{border:1px solid var(--rule);background:var(--code);margin:10px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.copy{border:1px solid var(--rule);background:#fff;border-radius:4px;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer;color:var(--teal)}
+.copy.copied{background:var(--teal);color:#fff;border-color:var(--teal)}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:14.5px/1.5 Consolas,"SF Mono",Menlo,monospace;white-space:pre}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.92em;background:var(--code);padding:1px 4px}
+pre code{background:none;padding:0;font-size:inherit}
+.expected{background:var(--band);border-left:4px solid var(--teal-g);padding:8px 14px;margin:12px 0 2px;font-size:15.5px}
+.expected .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.ph{background:var(--ph-bg);color:var(--ph-fg);font-weight:700;padding:0 3px}
+.warn{color:var(--coral);font-weight:700}
+table.rec{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.rec th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.rec td{padding:4px 8px;border-bottom:1px solid var(--rule)}
+table.rec input{width:100%;font:inherit;border:1px solid var(--rule);padding:4px 6px}
+details{border:1px solid var(--rule);margin:8px 0;padding:0 14px}
+details summary{cursor:pointer;padding:10px 0;font-weight:700}
+details[open]{padding-bottom:10px}
+details.answer{border-style:dashed}
+.next{margin-top:36px;padding:14px 18px;border:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.next .links{white-space:nowrap;margin-left:auto}
+.brand a{color:inherit;text-decoration:none}
+table.rec td.when{white-space:nowrap;color:var(--muted);width:1%}
+.box{border:1px solid var(--rule);padding:12px 18px;margin:16px 0}
+.box h3{margin-bottom:6px}
+.box ul{margin:6px 0;padding-left:22px}
+.box ol{margin:6px 0;padding-left:22px}
+.box li{margin:4px 0}
+.quick{border-left:5px solid var(--coral)}
+.quick h3{color:var(--coral)}
+.quick li p{margin:6px 0 2px}
+.small{font-size:14.5px;color:var(--muted)}
+.tag.phase{color:var(--muted);border-color:var(--rule)}
+table.rec td code{white-space:nowrap}
+a{color:var(--teal)}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{border:1px solid var(--rule);background:#fff;font:inherit;font-size:13px;padding:3px 10px;cursor:pointer;color:var(--muted)}
+@media (max-width:600px){h1{font-size:30px}.step{padding:14px}.donebox span{display:none}}
+@media print{.top,.copy,footer button,.os{display:none}.step{break-inside:avoid}body[data-os] .win-only,body[data-os] .mac-only{display:block}}
+@media (max-width:520px){table.rec td code{white-space:normal;overflow-wrap:anywhere}table.rec td.when{white-space:normal}.box{padding:12px}}
+.form{border:1px solid var(--rule);border-left:5px solid var(--teal-g);background:var(--band);padding:10px 16px 12px;margin:12px 0}
+.form .t{font:400 20px/1.2 Georgia,serif;margin:0 0 8px}
+.form .r{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.form .l{flex:none;width:118px;font-weight:700}
+.form .k{white-space:nowrap}
+.form .k.on{color:var(--teal);font-weight:700}
+.form .f{flex:1 1 200px;background:#fff;border:1px solid var(--rule);padding:2px 10px;min-height:28px}
+.words{border-left:4px solid #A78BFA;padding:4px 14px;margin:10px 0;font-size:15.5px}
+.words .lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#7C3AED;text-transform:uppercase}
+.words b{color:#7C3AED}
+table.read{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+table.read th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.read td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.read td:first-child{width:52%}
+table.read code{white-space:pre-wrap;overflow-wrap:anywhere}
+details.inside{border-style:dashed}
+pre.wrap{padding:12px 14px;margin:0;max-width:none}
+details.inside summary{color:var(--muted);font-weight:400}
+.day{border:1px solid var(--rule);border-left:5px solid var(--gold-g);padding:10px 16px;margin:12px 0}
+.day .lab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.part{font:400 22px/1.25 Georgia,serif;margin:26px 0 4px;padding-top:12px;border-top:2px solid var(--teal-g)}
+@media (max-width:620px){table.read th{display:none}table.read td{display:block;width:auto!important;border-bottom:0;padding:2px 4px}
+table.read td+td{border-bottom:1px solid var(--rule);padding-bottom:8px;color:var(--muted)}.form .l{width:100%}}
+</style></head>
+<body data-guide="aie-w3-lab3" data-os="win">
+<div class="top"><div class="in"><span class="brand"><a href="index.html">AI Engineering · Week 3</a> · Lab 3</span>
+<span class="progress"><span class="ptext"></span></span>
+<span class="os" role="group" aria-label="Your computer"><button type="button" value="win">Windows</button><button type="button" value="mac">macOS</button></span></div></div>
+<main class="wrap">
+<div class="rule"></div><div class="kicker">Week 3 · Lab 3 · 12:15 · 22 min</div>
+<h1>Beat your number, as a team</h1><p class="lede">One laptop, one team. Change one setting, predict, run, write it down. Two ways to beat your number: a <b>higher score</b>, or the <b>same score for less</b>. Each run sits the exam three times and the middle score counts, exactly as tonight's official board will count it.</p>
+<ul class="meta"><li><b>You open</b><code>lab3_beat_your_number.py</code> (the settings) · <code>EVAL-NOTES.md</code> (the log) · the prompt, if you change a line</li><li><b>Cost</b>3 exams a run: about a minute, about 2 cents</li></ul>
+<p><b>Roles:</b> one laptop per team, the team laptop. One of you types (the <b>driver</b>); one keeps the log in <code>EVAL-NOTES.md</code> (the <b>navigator</b>). Swap at 12:27. In the trio, the third person says the prediction out loud before every run.</p><p>Type each command in VS Code's terminal, from the <code>week3-rag-and-context</code> folder of your team's repo. You only open the files named in the steps; everything marked <b>ENGINE ROOM</b> can stay closed.</p>
+<div class="notice"><div class="lab">The rule from Week 2</div><div class="big">Change one thing at a time.</div>Two changes in one run, and you can't say which one helped. The log has one row per run, and you write the row before you run.</div>
+
+<ol class="steps"><li class="step" id="start"><div class="head"><span class="num">1</span><h3>Run 0: start from Lab 2's better search</h3><span class="tag phase">RUN</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Open <code>lab3_beat_your_number.py</code>. The settings at the top are the menu. Read them aloud:</p><table class="read"><tr><th>The line</th><th>Read it aloud</th></tr><tr><td><code>SEARCH = &quot;meaning&quot;</code></td><td>which search: <code>"keyword"</code> or <code>"meaning"</code></td></tr><tr><td><code>TOP_K = 5</code></td><td>how many pages each question gets: 1 to 5 (the board allows 5 at most)</td></tr><tr><td><code>PIECES = &quot;document&quot;</code></td><td>whole pages, or <code>"paragraph"</code>: smaller pieces, each still carrying its page's name and date</td></tr><tr><td><code>RERANK = False</code></td><td><code>True</code>: fetch 20 pages, and a second, more careful reader keeps the best <code>TOP_K</code></td></tr><tr><td><code>RUNS = 3</code></td><td>sit the exam three times; the middle score counts</td></tr></table><p>If keyword did better for your team in Lab 2, change <code>SEARCH</code> to it first. Write row 0 in the log (<i>Lab 2's best, unchanged</i>) with your prediction, then run:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run lab3_beat_your_number.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>A score card for the middle of three exams, the three scores and the wobble between them, then <code>YOUR TEAM'S BEST SO FAR</code>.</div></li><li class="step" id="menu"><div class="head"><span class="num">2</span><h3>Choose one change, predict, run</h3><span class="tag phase">CHANGE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Pick <b>one</b> thing. Write the change and your prediction in the next row of the log, then run:</p><ul><li><code>RERANK = True</code>: a second, more careful reader re-orders 20 pages and keeps the best 5.</li><li><code>PIECES = "paragraph"</code>: smaller pieces, so the 5 can come from 5 different documents, for fewer tokens. The catch: a paragraph of the right page can arrive without the sentence that answers. The score card calls that a search miss (Arun's run: Q10).</li><li><code>TOP_K</code> lower: fewer pages, cheaper, perhaps less to get confused by.</li><li><code>SEARCH</code>: the other search.</li><li><b>One line of the prompt.</b> Give it a new version first (<code>v3</code>), or the lab stops.</li></ul><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run lab3_beat_your_number.py</code></pre></div><div class="words"><span class="lab">New words</span><b>context budget</b> = how many pages each question may use: the board's is 5<br><b>rerank</b> = a second, slower, more careful reader re-orders the pages</div><details class="inside"><summary>Look inside (for coders): the second reader</summary><div class="block"><div class="bar"><span>search.py</span></div><pre><code>def rerank(question: str, texts: list[str], k: int) -&gt; list[int]:
+    &quot;&quot;&quot;Voyage&#x27;s reranker reads every text next to the question and returns the positions of the best k.&quot;&quot;&quot;
+    data = voyage_post(&quot;rerank&quot;, {&quot;query&quot;: question, &quot;documents&quot;: texts, &quot;model&quot;: RERANK_MODEL, &quot;top_k&quot;: k})
+    return [row[&quot;index&quot;] for row in data[&quot;data&quot;]]</code></pre></div></details><div class="expected"><span class="lbl">Expected</span>A new row in the log: the change, your prediction, the middle score and the cost of a run. Stuck on a part search miss? Ask which setting might bring both of its pages.</div></li><li class="step" id="keep"><div class="head"><span class="num">3</span><h3>Keep it or put it back, then the next change</h3><span class="tag phase">CHANGE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Better than your best so far, or the same score for less? Keep it, and make the next change from there. Worse, or inside the wobble? Put the setting back. Then the next row.</p><p><b>Inside the wobble</b> means a change no bigger than the spread between your three scores. If they were +14, +15 and +17, a run one point better may be luck.</p><div class="expected"><span class="lbl">Expected</span>Five or six rows in the log by 12:33.</div></li><li class="step" id="commit"><div class="head"><span class="num">4</span><h3>Commit and push your best, for the board</h3><span class="tag phase">CHANGE</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>The board runs what's in your repo, not what's on your laptop. Set the settings back to your best run (<code>YOUR TEAM'S BEST SO FAR</code> says which), check the prompt is the version that gave it, then, on the team laptop:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git add lab3_beat_your_number.py prompts/handover_open_book.md results/ EVAL-NOTES.md
+git commit -m &quot;Lab 3: our best&quot;
+git push</code></pre></div><p>Check it on github.com: open the team repo and look at <code>lab3_beat_your_number.py</code>.</p><div class="expected"><span class="lbl">Expected</span>github.com shows your best settings. That's checkpoint item 3, and tonight's board entry.</div></li><li class="step stretch" id="official"><div class="head"><span class="num">5</span><h3>Run the board's script yourself</h3><span class="tag">EXTEND</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Arun runs this on your team's repo tonight. Run it first, to see what the board will see:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run official_run.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>It reads your settings and prompt as they are, sits the exam three times, and prints the middle score and the cost of a run. It saves nothing. <code>Not on the board</code> means <code>TOP_K</code> is over 5.</div></li><li class="step stretch" id="judge"><div class="head"><span class="num">6</span><h3>For coders: a second model checks the pages</h3><span class="tag">EXTEND</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>The marker checks the answer key's words. It can't tell whether an answer came from the pages. A second, stronger model can, if you ask it clearly: two yes/no questions, not one.</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run stretch_judge_pages.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>For the first 10 answers of your latest run: is every fact stated in the pages, and does it answer the question asked? About 4 cents. Judge three yourself first, and compare.</div></li><li class="step stretch" id="cheapest"><div class="head"><span class="num">7</span><h3>Optional challenge: the cheapest +N</h3><span class="tag">EXTEND</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>The best score at the lowest cost a run, inside the 5-page budget. Post your middle score and cost of a run in the group: score first, then cost.</p><div class="expected"><span class="lbl">Expected</span>A setting that keeps your score and cuts the cost: fewer pages, perhaps, or smaller pieces.</div></li></ol>
+<div class="box quick"><h3>Quick check</h3><p class="small">Answer in your head or on paper first, then open the answer. Not graded. If one surprises you, ask in <b>the cohort WhatsApp group</b>.</p><ol><li><p>Why does the board take the middle of three runs, not the best?</p><details class="answer"><summary>Answer</summary><p>The best could be luck. The middle is what your system usually does.</p></details></li><li><p>You changed TOP_K and PIECES in the same run and scored 2 more. What did you learn?</p><details class="answer"><summary>Answer</summary><p>Not which change helped, or whether one of them hurt. Run them one at a time.</p></details></li><li><p>What would TOP_K = 45 be?</p><details class="answer"><summary>Answer</summary><p>The whole folder: not RAG, and not allowed on the board. <code>official_run.py</code> refuses anything over 5.</p></details></li></ol></div>
+<h2>If something goes wrong</h2><details><summary><code>STOP: prompts/handover_open_book.md has changed since results/…</code></summary><p>You changed the prompt's words but not its version line, so the lab stopped <b>before</b> spending anything. On line 2, give it the next version (<code>v1</code> → <code>v2</code>, <code>v2</code> → <code>v3</code>), save, and run again. That keeps each saved result matched to the prompt that made it.</p></details><details><summary><code>NOTE: … pages a question is over the board's budget of 5</code></summary><p><code>TOP_K</code> is above 5. Fine to explore; set it back to 5 or less before you commit.</p></details><details><summary><code>RERANK must be True or False</code></summary><p>Write <code>True</code> or <code>False</code> with a capital letter and no quotes.</p></details><details><summary><code>STOP: search by meaning needs your Voyage AI key, and it isn&#x27;t in .env yet.</code></summary><p>Search by meaning needs your Voyage AI key in <code>.env</code> (<a href="setup.html#voyage">setup, step 3</a>). Until it's there, <code>SEARCH = "keyword"</code> works with no Voyage key.</p></details><details><summary><code>STOP: Voyage AI didn&#x27;t accept the key in .env (the VOYAGE_API_KEY line).</code></summary><p>Copy it again from Arun's private message: the whole key after <code>VOYAGE_API_KEY=</code>, with no spaces or quotes. Deleted the message? Ask Arun again, privately.</p></details><details><summary><code>STOP: Voyage AI says too many requests, and waiting didn&#x27;t help.</code></summary><p>Voyage AI limits how many requests arrive in a minute. The code already waited and tried again. Wait a minute and run it again; if the whole room sees it at once, tell Arun.</p></details><details><summary><code>STOP: Voyage AI couldn&#x27;t be reached.</code></summary><p>The network is blocking <code>api.voyageai.com</code>: often a work VPN or proxy. Try your phone's hotspot.</p></details><details><summary><code>STOP: the search database in the chroma/ folder couldn&#x27;t be opened.</code></summary><p>The search database in <code>chroma</code> is your laptop's own copy, and it rebuilds itself. Close any other terminal running a lab, delete the folder, and run again:</p><div class="block win-only"><div class="bar"><span>PowerShell</span><button class="copy" type="button">Copy</button></div><pre><code>Remove-Item -Recurse -Force chroma</code></pre></div><div class="block mac-only"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>rm -rf chroma</code></pre></div></details><details><summary><code>STOP: the first calls got no reply, so nothing was saved. Your earlier results are safe.</code></summary><p>The API is busy, or it refused the calls. Wait 30 seconds and run the lab again. Still stopped? Post the last line of the message in the group. Whenever a lab says <b>STOP</b>, it saves nothing.</p></details><details><summary><code>STOP: your Claude key isn&#x27;t in this folder yet.</code> (or <code>TypeError: "Could not resolve authentication method"</code>)</summary><p>There's no <code>.env</code> in this folder, or it still holds the example key. <a href="setup.html#env">setup, step 2</a> copies yours across, for the owner and for teammates. Then run <code>uv run week3_check.py</code>.</p></details><details><summary><code>STOP: the API didn&#x27;t accept the Claude key in .env.</code> (or <code>AuthenticationError</code>, 401)</summary><p>The Claude key is wrong or incomplete. Copy <code>.env</code> again (<a href="setup.html#env">setup, step 2</a>), add the Voyage line again, then run <code>uv run week3_check.py</code>. Still refused? Tell Arun in a private message; never post a key.</p></details><details><summary><code>STOP: the API couldn&#x27;t be reached.</code> (or <code>APIConnectionError</code>, <code>SSL: CERTIFICATE_VERIFY_FAILED</code>)</summary><p>The network is blocking the API: often a work VPN or proxy. Try your phone's hotspot; see the work-laptop box on the <a href="setup.html">setup page</a>. Still stuck? Post the last line of the message in the group.</p></details>
+<div class="box"><h3>How tonight's board works</h3><ol><li><b>Your committed code:</b> the settings in <code>lab3_beat_your_number.py</code> and your prompt, as they are in your team's repo</li><li><b>At most 5 pages a question:</b> the context budget. More pages would just be the whole folder</li><li><b>3 runs, the middle score counts:</b> <code>official_run.py</code>, run by Arun: the same rule as Lab 3</li><li><b>Cheaper wins a tie:</b> the cost of a run is on the board next to the score</li><li><b>The whole folder is a line, not an entry:</b> the reference: how close did your 5 pages come?</li></ol><p><b>Why rules?</b> The 30 answers are public, so anyone could hard-code them. In Week 6 the board adds 8 new questions nobody has seen: only a system that really searches does well.</p></div><div class="box"><h3>Go deeper</h3><ul><li><a href="https://docs.voyageai.com/docs/reranker">Voyage AI: rerankers</a>: the second, more careful reader</li></ul></div>
+<div class="next"><span><b>Debrief:</b> your best, its cost, and the whole folder as the reference line.</span><span class="links"><a href="lab2-search.html">← Lab 2</a> · <a href="index.html">Week 3 home</a> · <a href="app.html"><b>The web page →</b></a></span></div>
+<footer><span>AI Engineering Programme · Week 3 · Lab 3. Your ticks and notes stay in this browser only.</span>
+<button type="button" class="reset">Reset this page</button></footer>
+</main><script>
+(function(){
+  var KEY=document.body.getAttribute('data-guide');
+  function load(k,f){try{var v=localStorage.getItem(KEY+':'+k);return v===null?f:JSON.parse(v);}catch(e){return f;}}
+  function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));}catch(e){}}
+  // Windows / macOS
+  var plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
+  var detected=/mac|iphone|ipad/i.test(plat)?'mac':'win';
+  var osBtns=document.querySelectorAll('.os button');
+  function setOS(os){document.body.setAttribute('data-os',os);osBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.value===os));});save('os',os);}
+  osBtns.forEach(function(b){b.addEventListener('click',function(){setOS(b.value);});});
+  setOS(load('os',detected));
+  // copy buttons
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);});
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy'),pre=b.querySelector('pre');if(!btn||!pre)return;
+    btn.addEventListener('click',function(){copyText(pre.textContent.replace(/\n+$/,'')).then(function(){
+      btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},1500);
+    },function(){btn.textContent='Select and copy';});});
+  });
+  // step ticks + progress
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var done=load('done',{});
+  var ptext=document.querySelector('.ptext'),dots=document.querySelector('.progress');
+  var core=steps.filter(function(s){return !s.classList.contains('stretch');});
+  var links=steps.map(function(s){var a=document.createElement('a');a.href='#'+s.id;a.title=s.querySelector('h3').textContent;
+    if(s.classList.contains('stretch'))a.className='stretch';dots.insertBefore(a,ptext);return a;});
+  function paint(){
+    var n=0;steps.forEach(function(s,i){var on=!!done[s.id];s.classList.toggle('done',on);s.querySelector('.donebox input').checked=on;
+      links[i].classList.toggle('on',on);if(on&&!s.classList.contains('stretch'))n++;});
+    ptext.textContent=n+' of '+core.length+' done';
+  }
+  steps.forEach(function(s){s.querySelector('.donebox input').addEventListener('change',function(e){done[s.id]=e.target.checked;save('done',done);paint();});});
+  paint();
+  // note fields
+  document.querySelectorAll('[data-note]').forEach(function(inp){var k='note:'+inp.getAttribute('data-note');inp.value=load(k,'');
+    inp.addEventListener('input',function(){save(k,inp.value);});});
+  // reset
+  var r=document.querySelector('.reset');if(r)r.addEventListener('click',function(){
+    if(!confirm('Clear your ticks and notes on this page?'))return;
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+':')===0)localStorage.removeItem(k);});}catch(e){}
+    done={};document.querySelectorAll('[data-note]').forEach(function(i){i.value='';});paint();});
+})();
+</script></body></html>

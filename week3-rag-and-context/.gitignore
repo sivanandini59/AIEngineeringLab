@@ -1,0 +1,13 @@
+# secrets — your class key lives here; never commit it
+.env
+.claude/settings.local.json
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Week 3: the local search database rebuilds itself
+chroma/

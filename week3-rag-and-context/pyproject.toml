@@ -1,0 +1,24 @@
+[project]
+name = "week3-rag-and-context"
+version = "0.1.0"
+description = "AI Engineering Programme - Week 3: search, RAG and context"
+requires-python = ">=3.11"
+# Keep in step with requirements.txt (the pip fallback).
+dependencies = [
+    "anthropic>=2.6,<3",
+    "python-dotenv>=1.0",
+    "pydantic>=2.11,<3",     # the answer form and its checks
+    "httpx>=0.27",           # calls Voyage AI (search by meaning, the reranker)
+    "chromadb>=1.5,<2",      # the local search database for search by meaning
+    "bm25s>=0.3,<0.4",       # search by keyword (BM25)
+    "gradio>=6.30,<7",       # the web page, app.py (homework); the labs never import it
+    "pytest>=8",             # runs the tests in tests/
+    "ipykernel>=6.29",       # lets VS Code run a file one "# %%" cell at a time
+]
+
+[tool.uv]
+package = false   # a folder of lab scripts, not an installable package
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]    # so tests can import the files in this folder

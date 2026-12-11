@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge 2: Python for search, and working as a team in git</title><style>
+:root{--ink:#0D1B2A;--muted:#5B6B7A;--teal:#00808A;--teal-g:#00A9B5;--gold:#9A6700;--gold-g:#E3A81B;
+--coral:#B4432F;--rule:#D9E0E6;--band:#F2F7F8;--code:#F1F4F6;--ph-bg:#FFE97A;--ph-fg:#6B4500;--bg:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,"Segoe UI",system-ui,-apple-system,sans-serif}
+body[data-os="win"] .mac-only,body[data-os="mac"] .win-only{display:none}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 72px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--rule)}
+.top .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-right:auto}
+.progress{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.progress a{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--teal);display:inline-block}
+.progress a.on{background:var(--teal)}
+.progress a.stretch{border-style:dashed}
+.ptext{font-size:13px;color:var(--muted);min-width:84px}
+.os{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.os button{border:0;background:none;padding:4px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.os button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.rule{width:44px;height:4px;background:var(--teal-g);margin:18px 0 12px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+h1{font:400 38px/1.15 Georgia,"Times New Roman",serif;margin:6px 0 10px}
+h2{font:400 26px/1.2 Georgia,serif;margin:44px 0 12px}
+h3{font:700 19px/1.3 Georgia,serif;margin:0}
+.lede{font-size:19px;color:var(--muted);margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;padding:0;list-style:none;font-size:15px}
+.meta b{color:var(--teal);font-weight:700;letter-spacing:.06em;font-size:12px;text-transform:uppercase;margin-right:6px}
+.notice{border-left:5px solid var(--gold-g);background:var(--band);padding:14px 18px;margin:18px 0}
+.notice .lab{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.notice .big{font:400 26px/1.25 Georgia,serif;color:var(--teal);margin:4px 0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.step{border:1px solid var(--rule);padding:18px 20px 16px 20px;margin:14px 0;position:relative;scroll-margin-top:70px}
+.step.done{border-left:5px solid var(--teal-g);padding-left:16px}
+.step.done h3{color:var(--muted)}
+.step.stretch{border-style:dashed}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font:700 15px/30px Calibri,"Segoe UI",system-ui,sans-serif;text-align:center}
+.step.stretch .num{background:#fff;color:var(--teal);border:1.5px dashed var(--teal);line-height:27px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 8px;margin-left:4px}
+.donebox{margin-left:auto;font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.donebox input{width:18px;height:18px;accent-color:var(--teal)}
+.step p{margin:8px 0}
+.block{border:1px solid var(--rule);background:var(--code);margin:10px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.copy{border:1px solid var(--rule);background:#fff;border-radius:4px;font:inherit;font-size:12px;padding:2px 10px;cursor:pointer;color:var(--teal)}
+.copy.copied{background:var(--teal);color:#fff;border-color:var(--teal)}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:14.5px/1.5 Consolas,"SF Mono",Menlo,monospace;white-space:pre}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.92em;background:var(--code);padding:1px 4px}
+pre code{background:none;padding:0;font-size:inherit}
+.expected{background:var(--band);border-left:4px solid var(--teal-g);padding:8px 14px;margin:12px 0 2px;font-size:15.5px}
+.expected .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+.ph{background:var(--ph-bg);color:var(--ph-fg);font-weight:700;padding:0 3px}
+.warn{color:var(--coral);font-weight:700}
+table.rec{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+table.rec th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.rec td{padding:4px 8px;border-bottom:1px solid var(--rule)}
+table.rec input{width:100%;font:inherit;border:1px solid var(--rule);padding:4px 6px}
+details{border:1px solid var(--rule);margin:8px 0;padding:0 14px}
+details summary{cursor:pointer;padding:10px 0;font-weight:700}
+details[open]{padding-bottom:10px}
+details.answer{border-style:dashed}
+.next{margin-top:36px;padding:14px 18px;border:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.next .links{white-space:nowrap;margin-left:auto}
+.brand a{color:inherit;text-decoration:none}
+table.rec td.when{white-space:nowrap;color:var(--muted);width:1%}
+.box{border:1px solid var(--rule);padding:12px 18px;margin:16px 0}
+.box h3{margin-bottom:6px}
+.box ul{margin:6px 0;padding-left:22px}
+.box ol{margin:6px 0;padding-left:22px}
+.box li{margin:4px 0}
+.quick{border-left:5px solid var(--coral)}
+.quick h3{color:var(--coral)}
+.quick li p{margin:6px 0 2px}
+.small{font-size:14.5px;color:var(--muted)}
+.tag.phase{color:var(--muted);border-color:var(--rule)}
+table.rec td code{white-space:nowrap}
+a{color:var(--teal)}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{border:1px solid var(--rule);background:#fff;font:inherit;font-size:13px;padding:3px 10px;cursor:pointer;color:var(--muted)}
+@media (max-width:600px){h1{font-size:30px}.step{padding:14px}.donebox span{display:none}}
+@media print{.top,.copy,footer button,.os{display:none}.step{break-inside:avoid}body[data-os] .win-only,body[data-os] .mac-only{display:block}}
+@media (max-width:520px){table.rec td code{white-space:normal;overflow-wrap:anywhere}table.rec td.when{white-space:normal}.box{padding:12px}}
+.form{border:1px solid var(--rule);border-left:5px solid var(--teal-g);background:var(--band);padding:10px 16px 12px;margin:12px 0}
+.form .t{font:400 20px/1.2 Georgia,serif;margin:0 0 8px}
+.form .r{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:6px 0;border-top:1px solid var(--rule)}
+.form .l{flex:none;width:118px;font-weight:700}
+.form .k{white-space:nowrap}
+.form .k.on{color:var(--teal);font-weight:700}
+.form .f{flex:1 1 200px;background:#fff;border:1px solid var(--rule);padding:2px 10px;min-height:28px}
+.words{border-left:4px solid #A78BFA;padding:4px 14px;margin:10px 0;font-size:15.5px}
+.words .lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#7C3AED;text-transform:uppercase}
+.words b{color:#7C3AED}
+table.read{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+table.read th{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+table.read td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.read td:first-child{width:52%}
+table.read code{white-space:pre-wrap;overflow-wrap:anywhere}
+details.inside{border-style:dashed}
+pre.wrap{padding:12px 14px;margin:0;max-width:none}
+details.inside summary{color:var(--muted);font-weight:400}
+.day{border:1px solid var(--rule);border-left:5px solid var(--gold-g);padding:10px 16px;margin:12px 0}
+.day .lab{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.part{font:400 22px/1.25 Georgia,serif;margin:26px 0 4px;padding-top:12px;border-top:2px solid var(--teal-g)}
+@media (max-width:620px){table.read th{display:none}table.read td{display:block;width:auto!important;border-bottom:0;padding:2px 4px}
+table.read td+td{border-bottom:1px solid var(--rule);padding-bottom:8px;color:var(--muted)}.form .l{width:100%}}
+</style></head>
+<body data-guide="aie-w3-bridge2" data-os="win">
+<div class="top"><div class="in"><span class="brand"><a href="index.html">AI Engineering · Week 3</a> · Bridge 2</span>
+<span class="progress"><span class="ptext"></span></span>
+<span class="os" role="group" aria-label="Your computer"><button type="button" value="win">Windows</button><button type="button" value="mac">macOS</button></span></div></div>
+<main class="wrap">
+<div class="rule"></div><div class="kicker">Week 3 · Bridge 2 · Before Saturday 12 December · about 45 min</div>
+<h1>Python for search, and working as a team in git</h1><p class="lede">On Saturday the model gets BillBandi's documents, and you build the search that hands it the right pages. This page gets you ready in two parts. <b>Part 1 (on your own, about 25 minutes):</b> a search you finish yourself, with one line. <b>Part 2 (with your team, about 20 minutes):</b> your team's shared repo, and your first pull request.</p>
+<ul class="meta"><li><b>Do it</b>by Saturday 12 December; Part 2 needs your teammates, so agree a time in your team chat</li><li><b>Files</b><code>bridge2_python.py</code> · <code>bridge2_search.py</code> · <code>tests/test_bridge2.py</code> (no key needed; nothing leaves your laptop)</li><li><b>Questions</b>in the cohort WhatsApp group. If it needs a call, Arun sets up a one-to-one</li></ul>
+<p>Work down the steps and tick each one. Steps marked <b>Search</b> are Part 1, steps marked <b>Team</b> are Part 2. Waiting for a teammate? Do Part 1 first: it doesn't need anyone else.</p><p><b>Your team:</b> Arun has posted the teams in the group, one pair and one trio. From this week your team works in one shared repo. Your own repo stays as it is, for your Week 1 and Week 2 hand-ins (Week 2's is due Friday 11 December, 8 pm).</p>
+<div class="notice"><div class="lab">The idea for Saturday</div><div class="big">Hand the model the right pages.</div>The model has never read BillBandi's documents, so on its own it can only say “not in the documents”. Give it the documents and it can answer. With 45 documents you could hand over all of them; a real company has thousands, so you <b>search</b> first and hand over the best few. Search, then answer: that's called <b>RAG</b>. Today you build the simplest search there is.</div>
+
+<ol class="steps"><li class="step" id="run"><div class="head"><span class="num">1</span><h3>Search: get Week 3's folder and run the search</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><div class="day"><div class="lab">Every day</div><p>A teammate asks: <i>“Which port does reports-service listen on?”</i> You don't read all 45 documents. You skim for the words <b>port</b> and <b>reports-service</b>, and open the files that have the most of them. That's <b>search by keyword</b>, and it's what this file does.</p></div><p>Week 3 lives in a new folder, <code>week3-rag-and-context</code>. Open your usual course folder in VS Code (the one you used for Weeks 1 and 2), open a terminal, and fetch it:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git pull --no-rebase --no-edit upstream main</code></pre></div><p>Now choose <b>File › Open Folder</b>, open <code>week3-rag-and-context</code>, open <b>Terminal › New Terminal</b>, and run the search:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run bridge2_python.py</code></pre></div><div class="expected"><span class="lbl">Expected</span><code>45 documents</code>, the question's words <code>['listen', 'port', 'reports-service']</code>, then a top 3 where <b>every score is 0</b>:<div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre><code>THE TOP 3      (score = how many words it shares with the question)
+  0   wiki/reports-service.md
+  0   wiki/pos-bridge.md
+  0   wiki/on-call.md</code></pre></div>The search can't count yet. That's on purpose: you finish it in step 3.</div></li><li class="step" id="read"><div class="head"><span class="num">2</span><h3>Search: read it, line by line</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Open <code>bridge2_search.py</code>. It's the whole search: four small functions. Here are the lines that matter, read aloud:</p><table class="read"><tr><th>The line</th><th>Read it aloud</th></tr><tr><td><code>for file in sorted(Path(folder).rglob(&quot;*&quot;)):</code></td><td>for every file in the folder, and in the folders inside it, in name order</td></tr><tr><td><code>documents[name] = file.read_text(encoding=&quot;utf-8&quot;)</code></td><td>keep the file's text in a dict, under its name</td></tr><tr><td><code>text = text.lower()</code></td><td>make it all lowercase, so <code>Port</code> and <code>port</code> match</td></tr><tr><td><code>text = text.replace(mark, &quot; &quot;)</code></td><td>swap each punctuation mark for a space</td></tr><tr><td><code>return set(text.split()) - COMMON</code></td><td>split at the spaces into words, keep each word once, and take out common words like <i>the</i> and <i>which</i></td></tr><tr><td><code>shared = words(question) &amp; words(text)</code></td><td>the words that are in <b>both</b> (<code>&amp;</code> means “in both”)</td></tr><tr><td><code>return sorted(scored, reverse=True)[:top]</code></td><td>sort with the highest score first, and keep the first three</td></tr></table><div class="words"><span class="lab">New words</span><b>set</b> = a collection where each thing appears once; <code>a &amp; b</code> keeps what's in both<br><b>keyword search</b> = finding documents by the words they share with the question<br><b>score</b> = a number for how good a match is: here, how many words are shared</div><details class="inside"><summary>Look inside (for coders): the whole file</summary><div class="block"><div class="bar"><span>bridge2_search.py</span></div><pre><code>&quot;&quot;&quot;Bridge 2: a tiny search, the simplest kind there is. You complete one line of it (Bridge 2 page, step 3).
+
+It answers one question: which documents share the most words with the question?
+On Saturday you meet two better searches. This one shows the idea underneath both.
+&quot;&quot;&quot;
+from pathlib import Path
+
+# Words so common that they&#x27;re in almost every document, so they would make every document look useful.
+COMMON = {&quot;a&quot;, &quot;an&quot;, &quot;and&quot;, &quot;are&quot;, &quot;at&quot;, &quot;be&quot;, &quot;by&quot;, &quot;can&quot;, &quot;do&quot;, &quot;does&quot;, &quot;for&quot;, &quot;from&quot;, &quot;has&quot;, &quot;have&quot;, &quot;how&quot;,
+          &quot;i&quot;, &quot;in&quot;, &quot;is&quot;, &quot;it&quot;, &quot;its&quot;, &quot;my&quot;, &quot;of&quot;, &quot;on&quot;, &quot;or&quot;, &quot;our&quot;, &quot;the&quot;, &quot;to&quot;, &quot;was&quot;, &quot;we&quot;, &quot;what&quot;, &quot;when&quot;,
+          &quot;where&quot;, &quot;which&quot;, &quot;who&quot;, &quot;why&quot;, &quot;will&quot;, &quot;with&quot;, &quot;you&quot;}
+
+
+def read_folder(folder):
+    &quot;&quot;&quot;Every file in the folder, and in the folders inside it, as {name: text}.&quot;&quot;&quot;
+    documents = {}
+    for file in sorted(Path(folder).rglob(&quot;*&quot;)):
+        if file.is_file():
+            name = file.relative_to(folder).as_posix()
+            documents[name] = file.read_text(encoding=&quot;utf-8&quot;)
+    return documents
+
+
+def words(text):
+    &quot;&quot;&quot;The text as a set of lowercase words, with punctuation and the common words taken out.&quot;&quot;&quot;
+    text = text.lower()
+    for mark in &quot;.,:;?!()[]{}&lt;&gt;\&quot;&#x27;`#*|=/&quot;:
+        text = text.replace(mark, &quot; &quot;)
+    return set(text.split()) - COMMON
+
+
+def score(question, text):
+    &quot;&quot;&quot;How many words the question and the document share.&quot;&quot;&quot;
+    shared = words(question) &amp; words(text)
+    return 0          # YOUR TURN (Bridge 2, step 3): replace 0 with len(shared)
+
+
+def search(question, documents, top=3):
+    &quot;&quot;&quot;The best `top` documents for the question, best first, as a list of (score, name).&quot;&quot;&quot;
+    scored = []
+    for name, text in documents.items():
+        scored.append((score(question, text), name))
+    return sorted(scored, reverse=True)[:top]</code></pre></div></details><div class="expected"><span class="lbl">Expected</span>You can say, in your own words, what <code>score()</code> is meant to count.</div></li><li class="step" id="finish"><div class="head"><span class="num">3</span><h3>Search: your turn, finish the score</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>In <code>bridge2_search.py</code>, find the line marked <code># YOUR TURN</code>. It returns <code>0</code>, so every document scores 0. Change it so it returns the number of shared words:</p><div class="block"><div class="bar"><span>bridge2_search.py</span></div><pre><code>    return len(shared)</code></pre></div><p><code>len()</code> counts the things in a collection. Save, and run the search again:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run bridge2_python.py</code></pre></div><p>Then run the tests. Two of them were waiting for your line: before it, they said <code>2 failed, 3 passed</code>.</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>uv run pytest tests/test_bridge2.py</code></pre></div><div class="expected"><span class="lbl">Expected</span>A real top 3, and the best document's lines that share a word with the question. The answer is right there:<div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre><code>THE TOP 3      (score = how many words it shares with the question)
+  2   runbooks/reports-service.md
+  2   config/reports-service.yaml
+  1   wiki/reports-service.md
+
+IN runbooks/reports-service.md:
+   # Runbook: reports-service
+   kubectl -n reports rollout restart deployment/reports-service
+   Inside the cluster the service listens on port 8443.</code></pre></div>and the tests say <code>5 passed</code>.</div></li><li class="step" id="ask"><div class="head"><span class="num">4</span><h3>Search: ask your own questions</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>In <code>bridge2_python.py</code>, find <code># CHANGE ME</code> and put a new question between the quotes. Try this one first, then run it:</p><div class="block"><div class="bar"><span>bridge2_python.py</span></div><pre><code>QUESTION = &quot;When does the on-call rota hand over?&quot;</code></pre></div><div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre><code>THE TOP 3      (score = how many words it shares with the question)
+  3   wiki/on-call.md
+  1   wiki/escalation.md
+  1   tickets/T-4216.md
+
+IN wiki/on-call.md:
+   # Wiki: on-call
+   - The rota hands over every Monday at 11:00 IST, in a 15-minute call.</code></pre></div><p>Now try one that's worded differently from the documents:</p><div class="block"><div class="bar"><span>bridge2_python.py</span></div><pre><code>QUESTION = &quot;Who looks after the money files now that Meera has gone?&quot;</code></pre></div><div class="block"><div class="bar"><span>What you&#x27;ll see</span></div><pre><code>THE TOP 3      (score = how many words it shares with the question)
+  4   wiki/escalation.md
+  3   00-handover-note.md
+  2   postmortems/PM-2026-11-export-500.md
+
+IN wiki/escalation.md:
+   2. No acknowledgement after 30 minutes: Farhan Sheikh, engineering manager.
+   3. Money or legal questions: Rohan D&#x27;Souza, finance.
+   4. Partner problems (PaySetu): go through Meera, who has the contacts.
+   For anything that isn&#x27;t urgent, email the team at platform@billbandi.example.</code></pre></div><p><b>Read it carefully.</b> The top document shares the most words (<i>money</i>, <i>Meera</i>…) but it's the wrong page: the new owner of the payment files is in <code>00-handover-note.md</code>, further down. Keyword search matches <b>words</b>, not <b>meaning</b>. Saturday's second search, <b>search by meaning</b>, is designed for questions like this one: on Saturday you'll measure whether it finds the right page. And notice: looking at only the top 1 would have missed it.</p><p>Try two or three questions of your own. You don't need to commit these changes: they're practice.</p><div class="expected"><span class="lbl">Expected</span>You've seen one question keyword search answers well, and one it gets wrong.</div></li><li class="step stretch" id="cells"><div class="head"><span class="num">5</span><h3>Run a file one piece at a time</h3><span class="tag">FOR CODERS</span><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>You don't need this: every lab runs with <code>uv run</code>. If you set up VS Code's <b>Jupyter</b> extension in Week 2, open <code>bridge2_python.py</code> and click <b>Run Cell</b> above a <code># %%</code> line to run one piece at a time. Change the question and re-run only cell 2 onwards.</p><div class="expected"><span class="lbl">Expected</span>The cell's output appears in a panel on the right.</div></li><li class="step" id="pick"><div class="head"><span class="num">6</span><h3>Team: choose your team repo, and invite your teammates</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><div class="day"><div class="lab">Every day</div><p>A shared Google Doc in <i>suggestion</i> mode: you type your change, it shows as a suggestion, and someone accepts it into the document. GitHub works the same way. You make your change on a <b>branch</b> (your suggestion), open a <b>pull request</b> (asking the team to accept it), and a teammate <b>merges</b> it (accepts it).</p></div><div class="words"><span class="lab">New words</span><b>branch</b> = your own line of changes, separate from the team's main copy<br><b>pull request</b> = asking your team to accept your branch into main<br><b>merge</b> = accepting it: your changes join main</div><p><b>Together, choose one teammate's repo to be the team repo.</b> Pick the one whose Week 2 work is already pushed. That person is the <b>owner</b>.</p><p><b>Owner:</b> on github.com open your repo, then <b>Settings › Collaborators › Add people</b>. Add each teammate's GitHub username. <code>arunmariappan</code> is already there from your hand-ins. Then post the repo's address in your team chat (the green <b>Code</b> button shows it).</p><div class="expected"><span class="lbl">Expected</span>Each teammate has an invitation email from GitHub.</div></li><li class="step" id="clone"><div class="head"><span class="num">7</span><h3>Team: get the team repo on your laptop</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p><b>Teammates (not the owner):</b> accept the invitation (the email, or <a href="https://github.com/notifications">github.com/notifications</a>). Then open a terminal in the folder that holds your course folder (for example <code>Documents</code>), and clone the team repo, using the address the owner posted:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git clone https://github.com/OWNER/REPO.git</code></pre></div><p>Open the new folder in VS Code, open a terminal there, and connect it to the course repo, so new weeks can arrive:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git remote add upstream https://github.com/arunmariappan/AIEngineeringLab.git
+git remote -v</code></pre></div><p><b>Owner:</b> nothing to clone. Your usual course folder already <i>is</i> the team repo. After step 1, push this week's folder to it, so your teammates get it too:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git push</code></pre></div><div class="expected"><span class="lbl">Expected</span><b>Teammates:</b> <code>git remote -v</code> shows <code>origin</code> (the team repo) and <code>upstream</code> (the course repo), twice each. <b>Everyone:</b> the team repo has a <code>week3-rag-and-context</code> folder (teammates: run <code>git pull</code> if yours doesn't).</div></li><li class="step" id="pr"><div class="head"><span class="num">8</span><h3>Team: your first pull request</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p><b>Everyone, owner included.</b> In VS Code, open the team repo's <code>week3-rag-and-context</code> folder and a terminal there. Start a branch named after you (use your GitHub username):</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git switch -c add-YOUR-USERNAME</code></pre></div><p>In the <code>team</code> folder, create a new file named <code>YOUR-USERNAME.md</code>, and write one line in it: <i>the question you'd most like BillBandi's assistant to answer.</i> Save it, then:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git add team/YOUR-USERNAME.md
+git commit -m &quot;Add my question&quot;
+git push -u origin add-YOUR-USERNAME</code></pre></div><table class="read"><tr><th>The command</th><th>Read it aloud</th></tr><tr><td><code>git switch -c add-…</code></td><td>make a new branch, and move onto it</td></tr><tr><td><code>git add … / git commit …</code></td><td>save your new file into the branch, with a note</td></tr><tr><td><code>git push -u origin add-…</code></td><td>send the branch to the team repo on GitHub</td></tr></table><p>On github.com, open the team repo. A yellow bar says your branch <i>had recent pushes</i>: click <b>Compare &amp; pull request</b>, then <b>Create pull request</b>. Post the link in your team chat.</p><div class="expected"><span class="lbl">Expected</span>Your pull request is open on the repo's <b>Pull requests</b> tab. Each person's file is separate, so the pull requests can't clash.</div></li><li class="step" id="merge"><div class="head"><span class="num">9</span><h3>Team: review a teammate's pull request, merge it, and pull</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>Open a <b>teammate's</b> pull request (not your own). Click <b>Files changed</b> and read their line. Then <b>Review changes › Approve › Submit review</b>, and <b>Merge pull request › Confirm merge</b>. GitHub offers <b>Delete branch</b>: click it, the branch has done its job.</p><p>When every pull request is merged, everyone brings their laptop up to date:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git switch main
+git pull --no-rebase --no-edit</code></pre></div><p>This is the loop you'll use every week from now on: <b>branch, commit, push, pull request, review, merge, pull.</b> The Week 3 checkpoint asks each of you to merge at least one pull request.</p><div class="expected"><span class="lbl">Expected</span>On every laptop, the <code>team</code> folder has one file per teammate.</div></li><li class="step" id="thursday"><div class="head"><span class="num">10</span><h3>Thursday evening: the week arrives, and your second key</h3><label class="donebox"><input type="checkbox"><span>Done</span></label></div><p>On <b>Thursday 10 December</b> this folder gets the labs, the setup check and the rest of this week's pages, and Arun sends you a <b>second key</b> by private message: a Voyage AI key, for Saturday's search by meaning. Never post it in the group.</p><ol><li><b>Owner:</b> fetch the week into the team repo and push it: <code>git pull --no-rebase --no-edit upstream main</code>, then <code>git push</code>.</li><li><b>Teammates:</b> <code>git pull --no-rebase --no-edit</code>.</li><li><b>Everyone:</b> open the <a href="setup.html">setup page</a>, and follow it: it adds both keys to this folder's <code>.env</code> and runs the check.</li></ol><div class="expected"><span class="lbl">Done when</span>Before Saturday, the setup check says everything is ready.</div></li></ol>
+<div class="box quick"><h3>Quick check</h3><p class="small">Answer in your head or on paper first, then open the answer. Not graded. If one surprises you, ask in <b>the cohort WhatsApp group</b>.</p><ol><li><p>What does <code>sorted(scored, reverse=True)[:3]</code> give you?</p><details class="answer"><summary>Answer</summary><p>The three highest-scoring documents, best first. <code>reverse=True</code> puts the biggest number first; <code>[:3]</code> keeps the first three.</p></details></li><li><p>Why does the search skip words like <i>the</i> and <i>which</i>?</p><details class="answer"><summary>Answer</summary><p>They're in almost every document, so they'd make every document look like a match.</p></details></li><li><p><i>“Who looks after the money files now that Meera has gone?”</i> puts the wrong document on top. Why?</p><details class="answer"><summary>Answer</summary><p>Keyword search counts shared words, not meaning. The right page says <i>payments-sync</i> and <i>owner</i>, not <i>money</i> and <i>files</i>. Search by meaning (Saturday) is designed for questions like this.</p></details></li><li><p>What's a pull request, and who merges it?</p><details class="answer"><summary>Answer</summary><p>A request to accept the changes on your branch into the team's main copy. A <b>teammate</b> reviews and merges it, not you.</p></details></li></ol></div>
+<h2>If something goes wrong</h2><details><summary>“'upstream' does not appear to be a git repository”</summary><p>That folder isn't connected to the course repo yet. In a teammate's new clone, run the <code>git remote add upstream …</code> line from step 7. In your own course folder, use <code>git pull --no-rebase --no-edit</code> instead.</p></details><details><summary><code>git pull</code> says your local changes would be overwritten</summary><p>You changed a course file (step 3 or 4, perhaps). Put your change aside, pull, then bring it back:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git stash
+git pull --no-rebase --no-edit upstream main
+git stash pop</code></pre></div></details><details><summary><code>ModuleNotFoundError: No module named 'bridge2_search'</code>, or pytest finds no tests</summary><p>You're in the wrong folder. Open <code>week3-rag-and-context</code> itself in VS Code, or <code>cd</code> into it, and run the command again.</p></details><details><summary><code>FileNotFoundError</code> mentioning <code>handover</code></summary><p>The project folder <code>handover</code> sits next to <code>week3-rag-and-context</code>. If it's missing, your pull didn't finish: run it again from the course folder.</p></details><details><summary>“Repository not found” or “Permission denied” when you clone or push</summary><p>Either the invitation hasn't been accepted yet (check github.com/notifications), or the address has a typo. Copy it again from the green <b>Code</b> button on the team repo.</p></details><details><summary>Your push is <b>rejected</b> with “fetch first”</summary><p>A teammate pushed before you. Bring their work in, then push again:</p><div class="block"><div class="bar"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>git pull --no-rebase --no-edit
+git push</code></pre></div></details><details><summary>“a branch named … already exists”</summary><p>You made it earlier. Move onto it with <code>git switch add-YOUR-USERNAME</code>, and carry on.</p></details>
+<div class="box"><h3>When you're stuck</h3><p>Send three things in the group: the command you ran, the <b>last line</b> of the error, and what you expected to happen. Never post a screenshot that shows your <code>.env</code> file or a key.</p></div><div class="box"><h3>Go deeper (all free, all official)</h3><ul><li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests">GitHub: about pull requests</a>: what a pull request is, and how teams review them</li><li><a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository">GitHub: inviting collaborators</a>: adding teammates to a private repo</li><li><a href="https://docs.python.org/3/tutorial/datastructures.html#sets">Python: sets</a>: <code>&amp;</code>, <code>-</code> and friends</li><li><a href="https://docs.python.org/3/library/pathlib.html">Python: pathlib</a>: for coders: files and folders, <code>rglob</code> and <code>read_text</code></li></ul></div>
+<div class="next"><span><b>Done?</b> Post “Bridge 2 done” in the group, or the step number that stopped you.</span><span class="links"><a href="index.html">Week 3 home</a> · <a href="setup.html"><b>Setup check →</b></a></span></div>
+<footer><span>AI Engineering Programme · Week 3 · Bridge 2. Your ticks and notes stay in this browser only.</span>
+<button type="button" class="reset">Reset this page</button></footer>
+</main><script>
+(function(){
+  var KEY=document.body.getAttribute('data-guide');
+  function load(k,f){try{var v=localStorage.getItem(KEY+':'+k);return v===null?f:JSON.parse(v);}catch(e){return f;}}
+  function save(k,v){try{localStorage.setItem(KEY+':'+k,JSON.stringify(v));}catch(e){}}
+  // Windows / macOS
+  var plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
+  var detected=/mac|iphone|ipad/i.test(plat)?'mac':'win';
+  var osBtns=document.querySelectorAll('.os button');
+  function setOS(os){document.body.setAttribute('data-os',os);osBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.value===os));});save('os',os);}
+  osBtns.forEach(function(b){b.addEventListener('click',function(){setOS(b.value);});});
+  setOS(load('os',detected));
+  // copy buttons
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+    return new Promise(function(res,rej){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}document.body.removeChild(ta);});
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy'),pre=b.querySelector('pre');if(!btn||!pre)return;
+    btn.addEventListener('click',function(){copyText(pre.textContent.replace(/\n+$/,'')).then(function(){
+      btn.textContent='Copied';btn.classList.add('copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('copied');},1500);
+    },function(){btn.textContent='Select and copy';});});
+  });
+  // step ticks + progress
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var done=load('done',{});
+  var ptext=document.querySelector('.ptext'),dots=document.querySelector('.progress');
+  var core=steps.filter(function(s){return !s.classList.contains('stretch');});
+  var links=steps.map(function(s){var a=document.createElement('a');a.href='#'+s.id;a.title=s.querySelector('h3').textContent;
+    if(s.classList.contains('stretch'))a.className='stretch';dots.insertBefore(a,ptext);return a;});
+  function paint(){
+    var n=0;steps.forEach(function(s,i){var on=!!done[s.id];s.classList.toggle('done',on);s.querySelector('.donebox input').checked=on;
+      links[i].classList.toggle('on',on);if(on&&!s.classList.contains('stretch'))n++;});
+    ptext.textContent=n+' of '+core.length+' done';
+  }
+  steps.forEach(function(s){s.querySelector('.donebox input').addEventListener('change',function(e){done[s.id]=e.target.checked;save('done',done);paint();});});
+  paint();
+  // note fields
+  document.querySelectorAll('[data-note]').forEach(function(inp){var k='note:'+inp.getAttribute('data-note');inp.value=load(k,'');
+    inp.addEventListener('input',function(){save(k,inp.value);});});
+  // reset
+  var r=document.querySelector('.reset');if(r)r.addEventListener('click',function(){
+    if(!confirm('Clear your ticks and notes on this page?'))return;
+    try{Object.keys(localStorage).forEach(function(k){if(k.indexOf(KEY+':')===0)localStorage.removeItem(k);});}catch(e){}
+    done={};document.querySelectorAll('[data-note]').forEach(function(i){i.value='';});paint();});
+})();
+</script></body></html>
